@@ -101,7 +101,7 @@ section {
   margin: 0 auto;
   position: relative;
   z-index: 1;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.7);
   margin-top: 1rem;
   border-radius: 12px;
 }
@@ -161,8 +161,14 @@ footer {
   color: #e8f4ef;
 }
 
-.rd-control output {
+.rd-number {
+  width: 4.75rem;
+  padding: 0.15rem 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
   color: #b9d9d1;
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 

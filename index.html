@@ -22,8 +22,8 @@
       </header>
 
       <section id="home" class="hero">
-        <h1>HUD Title</h1>
-        <button id="action-btn">Click Me</button>
+        <h1>Mason Moore</h1>
+        <p>3D Artist & Game Developer</p>
       </section>
 
       <section id="about">
@@ -50,20 +50,20 @@
     </div>
     <aside class="rd-controls" aria-label="Reaction diffusion controls">
       <div class="rd-control">
-        <label for="feed-range">Feed <output id="feed-output">0.055</output></label>
-        <input id="feed-range" type="range" min="0" max="0.100" step="0.001" value="0.055">
+        <label for="feed-range">Feed <input id="feed-output" class="rd-number" type="number" min="0" max="0.100" step="0.0001" value="0.0550"></label>
+        <input id="feed-range" type="range" min="0" max="0.100" step="0.0001" value="0.055">
       </div>
       <div class="rd-control">
-        <label for="kill-range">Kill <output id="kill-output">0.062</output></label>
-        <input id="kill-range" type="range" min="0" max="0.100" step="0.001" value="0.062">
+        <label for="kill-range">Kill <input id="kill-output" class="rd-number" type="number" min="0" max="0.100" step="0.0001" value="0.0620"></label>
+        <input id="kill-range" type="range" min="0" max="0.100" step="0.0001" value="0.062">
       </div>
       <div class="rd-control">
-        <label for="da-range">DA <output id="da-output">1.00</output></label>
-        <input id="da-range" type="range" min="0" max="1.500" step="0.01" value="1.00">
+        <label for="da-range">DA <input id="da-output" class="rd-number" type="number" min="0" max="1.500" step="0.001" value="1.000"></label>
+        <input id="da-range" type="range" min="0" max="1.500" step="0.001" value="1.00">
       </div>
       <div class="rd-control">
-        <label for="db-range">DB <output id="db-output">0.50</output></label>
-        <input id="db-range" type="range" min="0" max="1.500" step="0.01" value="0.50">
+        <label for="db-range">DB <input id="db-output" class="rd-number" type="number" min="0" max="1.500" step="0.001" value="0.500"></label>
+        <input id="db-range" type="range" min="0" max="1.500" step="0.001" value="0.50">
       </div>
       <button id="rd-reset" type="button">Reset simulation</button>
     </aside>
@@ -73,14 +73,15 @@
 
     // Change this one value to make the simulation grid larger or finer.
     // Larger values produce larger, blockier cells; smaller values add detail.
-    const CELL_SIZE = 2;
+    const CELL_SIZE = 1;
     const SPECKLE_DENSITY = 0.03;
     const SPECKLE_STRENGTH = 1.0;
     const DEFAULT_SETTINGS = {
-      feed: 0.055,
-      kill: 0.062,
-      da: 1.0,
-      db: 0.5,
+      dt: 0.1, // Default time step: 0.9
+      feed: 0.0260, // Default feed rate: 0.055
+      kill: 0.0510, // Default kill rate: 0.062
+      da: 0.2097, // Default diffusion rate for A: 1.0
+      db: 0.1050, // Default diffusion rate for B: 0.5
     };
     const rdSettings = { ...DEFAULT_SETTINGS };
 
@@ -98,6 +99,11 @@
       da: document.querySelector("#da-output"),
       db: document.querySelector("#db-output"),
     };
+    let updatingNumberKey = null;
+
+    Object.entries(DEFAULT_SETTINGS).forEach(([key, value]) => {
+      if (controls[key]) controls[key].value = String(value);
+    });
 
     function updateSettings() {
       rdSettings.feed = Number(controls.feed.value);
@@ -105,14 +111,46 @@
       rdSettings.da = Number(controls.da.value);
       rdSettings.db = Number(controls.db.value);
 
-      outputs.feed.value = rdSettings.feed.toFixed(3);
-      outputs.kill.value = rdSettings.kill.toFixed(3);
-      outputs.da.value = rdSettings.da.toFixed(2);
-      outputs.db.value = rdSettings.db.toFixed(2);
+      if (updatingNumberKey !== "feed") outputs.feed.value = rdSettings.feed.toFixed(4);
+      if (updatingNumberKey !== "kill") outputs.kill.value = rdSettings.kill.toFixed(4);
+      if (updatingNumberKey !== "da") outputs.da.value = rdSettings.da.toFixed(3);
+      if (updatingNumberKey !== "db") outputs.db.value = rdSettings.db.toFixed(3);
     }
 
     Object.values(controls).forEach((control) => {
       control.addEventListener("input", updateSettings);
+    });
+
+    const numberSettings = [
+      { key: "feed", min: 0, max: 0.100, decimals: 4 },
+      { key: "kill", min: 0, max: 0.100, decimals: 4 },
+      { key: "da", min: 0, max: 1.500, decimals: 3 },
+      { key: "db", min: 0, max: 1.500, decimals: 3 },
+    ];
+
+    numberSettings.forEach(({ key, min, max, decimals }) => {
+      const numberInput = outputs[key];
+      const rangeInput = controls[key];
+
+      numberInput.addEventListener("input", () => {
+        if (numberInput.value === "") return;
+        const value = clamp(Number(numberInput.value), min, max);
+        rangeInput.value = String(value);
+        rdSettings[key] = value;
+        updatingNumberKey = key;
+        rangeInput.dispatchEvent(new Event("input"));
+        updatingNumberKey = null;
+      });
+
+      numberInput.addEventListener("change", () => {
+        const value = numberInput.value === ""
+          ? rdSettings[key]
+          : clamp(Number(numberInput.value), min, max);
+        numberInput.value = value.toFixed(decimals);
+        rangeInput.value = String(value);
+        rdSettings[key] = value;
+        updateSettings();
+      });
     });
 
     document.querySelector("#rd-reset").addEventListener("click", () => {
@@ -171,6 +209,7 @@
       }
 
       function step() {
+        const dt = rdSettings.dt;
         const DA = rdSettings.da;
         const DB = rdSettings.db;
         const feed = rdSettings.feed;
@@ -198,8 +237,8 @@
               }
             }
             const ab2 = av * bv * bv;
-            nextA[i] = clamp(av + DA * lapA - ab2 + feed * (1 - av), 0, 1);
-            nextB[i] = clamp(bv + DB * lapB + ab2 - (feed + kill) * bv, 0, 1);
+            nextA[i] = clamp(av + dt * (DA * lapA - ab2 + feed * (1 - av)), 0, 1);
+            nextB[i] = clamp(bv + dt * (DB * lapB + ab2 - (feed + kill) * bv), 0, 1);
           }
         }
 
@@ -483,7 +522,12 @@
         size: 16,
         usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
       });
-      device.queue.writeBuffer(paramsBuffer, 0, new Float32Array([0.9, 1.0, 0.5, 0.055]));
+      device.queue.writeBuffer(paramsBuffer, 0, new Float32Array([
+        rdSettings.dt,
+        rdSettings.da,
+        rdSettings.db,
+        rdSettings.feed,
+      ]));
 
       killBuffer = device.createBuffer({
         size: 16,
@@ -494,7 +538,7 @@
       function updateGPUSettings() {
         if (!paramsBuffer || !killBuffer) return;
         device.queue.writeBuffer(paramsBuffer, 0, new Float32Array([
-          0.9,
+          rdSettings.dt,
           rdSettings.da,
           rdSettings.db,
           rdSettings.feed,
