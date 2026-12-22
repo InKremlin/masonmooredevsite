@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Mason Moore</title>
+  <link rel="stylesheet" href="css/style.css?v=20261222">
+</head>
+<body>
+  <div class="viewport-container">
+    <canvas id="webgpu-canvas"></canvas>
+    <div class="ui-overlay">
+      <header>
+        <nav>
+          <a href="index.html#home" class="logo">Mason Moore</a>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="resume.html">Resume</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section id="projects">
+          <h2>Projects</h2>
+        </section>
+
+        <section id="contact">
+          <h2>Contact</h2>
+          <p>Reach out at <a href="mailto:masonmooreba@gmail.com">masonmooreba@gmail.com</a>.</p>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; Mason Moore 2026. All rights reserved.</p>
+      </footer>
+    </div>
+    <aside class="rd-controls" aria-label="Reaction diffusion controls">
+      <div class="rd-control">
+        <label for="feed-range">Feed <input id="feed-output" class="rd-number" type="number" min="0" max="0.100" step="0.0001" value="0.0550"></label>
+        <input id="feed-range" type="range" min="0" max="0.100" step="0.0001" value="0.055">
+      </div>
+      <div class="rd-control">
+        <label for="kill-range">Kill <input id="kill-output" class="rd-number" type="number" min="0" max="0.100" step="0.0001" value="0.0620"></label>
+        <input id="kill-range" type="range" min="0" max="0.100" step="0.0001" value="0.062">
+      </div>
+      <div class="rd-control">
+        <label for="da-range">DA <input id="da-output" class="rd-number" type="number" min="0" max="1.500" step="0.001" value="1.000"></label>
+        <input id="da-range" type="range" min="0" max="1.500" step="0.001" value="1.00">
+      </div>
+      <div class="rd-control">
+        <label for="db-range">DB <input id="db-output" class="rd-number" type="number" min="0" max="1.500" step="0.001" value="0.500"></label>
+        <input id="db-range" type="range" min="0" max="1.500" step="0.001" value="0.50">
+      </div>
+      <button id="rd-reset" type="button">Reset simulation</button>
+    </aside>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
