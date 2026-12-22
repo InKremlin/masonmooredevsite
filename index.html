@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
+  <title>Mason Moore</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,21 +12,85 @@
     <div class="ui-overlay">
       <header>
         <nav>
-          <a href="#home" class="logo">Portfolio</a>
+          <a href="index.html#home" class="logo">Mason Moore</a>
           <ul>
-            <li><a href="#about">About</a></li>
+            <li><a href="#aboutme">About</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="resume.html">Resume</a></li>
           </ul>
         </nav>
       </header>
 
       <section id="home" class="hero">
-        <h1>Mason Moore</h1>
-        <p>3D Artist & Game Developer</p>
+        <h1>Hello, I'm <span class="highlight">Mason Moore</span></h1> 
+        <p>Tech Artist & Game Developer</p>
       </section>
 
-      <section id="about">
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="project-grid">
+          <a class="project-card" href="#home" aria-label="Project 1, coming soon">
+            <div class="project-image" role="img" aria-label="Project placeholder image">
+              <span>Coming Soon</span>
+            </div>
+            <div class="project-details">
+              <h3>Ames</h3>
+              <p>Ames is a solo developed interactive experience, taking place on a gaseous planet located in a solar system unlike ours. Having no surface, life on this planet is constantly flying or afloat in a habitable portion of the atmosphere.</p>
+            </div>
+          </a>
+          <a class="project-card" href="#home" aria-label="Project 2, coming soon">
+            <div class="project-image" role="img" aria-label="Project placeholder image">
+              <span>Coming Soon</span>
+            </div>
+            <div class="project-details">
+              <h3>SPI-Glass</h3>
+              <p>SPI Glass is an augmented reality (AR) ghost investigation and hunting game, where players join a secret society of paranormal investigators tasked with researching the supernatural. Served as Producer and Art Director. Coordinated team meetings and playtesting. Created animated 3D assets and designed custom lighting model for unique shader needs.</p>
+            </div>
+          </a>
+          <a class="project-card" href="#home" aria-label="Project 3, coming soon">
+            <div class="project-image" role="img" aria-label="Project placeholder image">
+              <span>Coming Soon</span>
+            </div>
+            <div class="project-details">
+              <h3>Chord Clash
+                
+              </h3>
+              <p>Coming soon</p>
+            </div>
+          </a>
+          <a class="project-card" href="#home" aria-label="Project 4, coming soon">
+            <div class="project-image" role="img" aria-label="Project placeholder image">
+              <span>Coming Soon</span>
+            </div>
+            <div class="project-details">
+              <h3>Uh Oh AI</h3>
+              <p>Coming soon</p>
+            </div>
+          </a>
+          <a class="project-card" href="#home" aria-label="Project 5, coming soon">
+            <div class="project-image" role="img" aria-label="Project placeholder image">
+              <span>Coming Soon</span>
+            </div>
+            <div class="project-details">
+              <h3>Leonard</h3>
+              <p>Coming soon</p>
+            </div>
+          </a>
+          <a class="project-card" href="#home" aria-label="Project 6, coming soon">
+            <div class="project-image" role="img" aria-label="Project placeholder image">
+              <span>Coming Soon</span>
+            </div>
+            <div class="project-details">
+              <h3>Corpse Courier</h3>
+              <p>Coming soon</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section id="aboutme">
         <h2>About Me</h2>
         <p>My name is Mason Moore, I am a New York City based 3D Artist and Game Developer seeking 3D Modeling or Technical Artist roles.</p>
         <p>I specialize in Character Modeling and have experience with all parts of the 3D asset pipeline, as well as experience building Mobile, VR, AR and Windows Games.</p>
@@ -34,14 +98,9 @@
         <p>I graduated from Worcester Polytechnic Institute where I earned a BA in Interactive Media and Game Design with a Technical Art Concentration.</p>
       </section>
 
-      <section id="projects">
-        <h2>Projects</h2>
-        <div class="project-grid"></div>
-      </section>
-
       <section id="contact">
         <h2>Contact</h2>
-        <p>Reach out at <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+        <p>Reach out at <a href="mailto:masonmooreba@gmail.com">masonmooreba@gmail.com</a>.</p>
       </section>
 
       <footer>
@@ -73,11 +132,15 @@
 
     // Change this one value to make the simulation grid larger or finer.
     // Larger values produce larger, blockier cells; smaller values add detail.
-    const CELL_SIZE = 1;
+    const CELL_SIZE = 2;
     const SPECKLE_DENSITY = 0.03;
     const SPECKLE_STRENGTH = 1.0;
+    const COLOR_PALETTE = {
+      background: [0.184, 0.237, 0.0, 1.0],
+      cell: [0.15, 0.52, 0.48, 1.0],
+    };
     const DEFAULT_SETTINGS = {
-      dt: 0.1, // Default time step: 0.9
+      dt: 0.06, // Default time step: 0.9
       feed: 0.0260, // Default feed rate: 0.055
       kill: 0.0510, // Default kill rate: 0.062
       da: 0.2097, // Default diffusion rate for A: 1.0
@@ -251,9 +314,9 @@
         for (let i = 0; i < b.length; i++) {
           const v = clamp((b[i] - 0.02) * 3.2, 0, 1);
           const p = i * 4;
-          pixels[p] = 16 + v * 24;
-          pixels[p + 1] = 36 + v * 95;
-          pixels[p + 2] = 42 + v * 82;
+          pixels[p] = Math.round(COLOR_PALETTE.background[0] * 255 * (1 - v) + COLOR_PALETTE.cell[0] * 255 * v);
+          pixels[p + 1] = Math.round(COLOR_PALETTE.background[1] * 255 * (1 - v) + COLOR_PALETTE.cell[1] * 255 * v);
+          pixels[p + 2] = Math.round(COLOR_PALETTE.background[2] * 255 * (1 - v) + COLOR_PALETTE.cell[2] * 255 * v);
           pixels[p + 3] = 255;
         }
         ctx.imageSmoothingEnabled = false;
@@ -410,10 +473,10 @@
           let i = grid_pos.y * u32(res.x) + grid_pos.x;
           let val = clamp((b[i] - 0.02) * 3.2, 0.0, 1.0);
           return vec4f(
-            0.055 + val * 0.095,
-            0.14 + val * 0.38,
-            0.16 + val * 0.32,
-            1.0
+            ${COLOR_PALETTE.background[0]} + val * (${COLOR_PALETTE.cell[0]} - ${COLOR_PALETTE.background[0]}),
+            ${COLOR_PALETTE.background[1]} + val * (${COLOR_PALETTE.cell[1]} - ${COLOR_PALETTE.background[1]}),
+            ${COLOR_PALETTE.background[2]} + val * (${COLOR_PALETTE.cell[2]} - ${COLOR_PALETTE.background[2]}),
+            ${COLOR_PALETTE.background[3]}
           );
         }
       `;
@@ -614,7 +677,12 @@
           colorAttachments: [{
             view: context.getCurrentTexture().createView(),
             loadOp: "clear",
-            clearValue: { r: 0.055, g: 0.14, b: 0.16, a: 1 },
+            clearValue: {
+              r: COLOR_PALETTE.background[0],
+              g: COLOR_PALETTE.background[1],
+              b: COLOR_PALETTE.background[2],
+              a: COLOR_PALETTE.background[3],
+            },
             storeOp: "store",
           }],
         });
