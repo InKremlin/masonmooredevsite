@@ -155,7 +155,22 @@ section h2 {
   background: rgba(255, 255, 255, 0.92);
   color: #111;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.project-card,
+.project-card:visited,
+.project-card:hover,
+.project-card:active {
+  color: #111;
+  text-decoration: none;
+}
+
+.project-card h3,
+.project-card p,
+.project-card span {
+  color: inherit;
 }
 
 .project-card:hover,
