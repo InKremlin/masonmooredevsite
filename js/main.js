@@ -90,6 +90,16 @@ const canvas = document.querySelector("#webgpu-canvas");
       window.resetReactionDiffusion?.();
     });
 
+    const rdControls = document.querySelector(".rd-controls");
+    rdControls?.setAttribute("aria-hidden", "true");
+
+    window.addEventListener("keydown", (event) => {
+      if (event.repeat || event.key !== "`") return;
+      event.preventDefault();
+      const isVisible = rdControls?.classList.toggle("is-visible") ?? false;
+      rdControls?.setAttribute("aria-hidden", String(!isVisible));
+    });
+
     updateSettings();
 
     function startCanvasFallback() {
